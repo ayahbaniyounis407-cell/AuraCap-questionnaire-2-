@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Technical & Engineering Assessment for Carbon and Plastic Credit Project Development – Maya Battery Factory</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f7f5;--card:#fff;--tx:#1b2a24;--mut:#5d6f66;--pri:#1f7a5a;--pri2:#e3f3ec;--bd:#d3ddd7;--err:#c0392b;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121916;--card:#1b2420;--tx:#e8f0ec;--mut:#9fb2a8;--pri:#4cc79a;--pri2:#1f3a30;--bd:#2f3d36;--err:#ff8a7a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121916;--card:#1b2420;--tx:#e8f0ec;--mut:#9fb2a8;--pri:#4cc79a;--pri2:#1f3a30;--bd:#2f3d36;--err:#ff8a7a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 "Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin:0 0 14px}
+h1{font-size:1.3rem;margin:0 0 8px;color:var(--pri)}
+h2{font-size:1.05rem;margin:0;color:var(--pri)}
+.desc{color:var(--mut);font-size:.92rem;margin:0}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0}
+.track{height:8px;background:var(--bd);border-radius:6px;overflow:hidden}
+#fill{height:100%;width:0;background:var(--pri);transition:width .25s}
+.pc{font-size:.8rem;color:var(--mut);margin-top:4px}
+.q label.t{display:block;font-weight:600;margin-bottom:6px}
+.n{color:var(--pri);margin-inline-end:6px}
+.req{color:var(--err);margin-inline-start:4px}
+.h{font-size:.82rem;color:var(--mut);margin:-2px 0 8px}
+input[type=text],textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--pri);border-color:transparent}
+.o{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid var(--bd);border-radius:10px;margin:6px 0;cursor:pointer}
+.o:has(input:checked){background:var(--pri2);border-color:var(--pri)}
+.o input{margin-top:6px;accent-color:var(--pri)}
+.q.bad{border-color:var(--err)}
+.e{display:none;color:var(--err);font-size:.85rem;margin-top:6px}
+.q.bad .e{display:block}
+button{font:inherit;border:0;border-radius:10px;padding:11px 18px;background:var(--pri);color:#fff;cursor:pointer;margin:4px 0 4px 8px}
+button.s{background:var(--pri2);color:var(--pri);border:1px solid var(--pri)}
+#out{display:none}
+#txt{min-height:220px;font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<div class="card">
+<h1>Technical & Engineering Assessment for Carbon and Plastic Credit Project Development – Maya Battery Factory</h1>
+<p class="desc">This engineering questionnaire collects operational data and baseline data to determine the volume of carbon credits and plastic credits that Maya Battery Factory could issue and monetize under international standards (Verra / Gold Standard), and to strengthen the competitiveness of the factory’s exports in global markets (such as the EU CBAM). All data is confidential and used solely for technical assessment. Fields marked * are required.</p>
+</div>
+<div class="bar"><div class="track"><div id="fill"></div></div><div class="pc" id="pc"></div></div>
+<form id="f" onsubmit="return false"></form>
+<div class="card" id="act"><button id="go">Finish and prepare my answers</button><span class="desc" id="msg"></span></div>
+<div class="card" id="out">
+<h2>Your answers are ready</h2>
+<p class="desc">Send your answers directly, or copy the text and email or WhatsApp it to the AuraCap team.</p>
+<textarea id="txt" readonly></textarea>
+<button id="sd">Send answers to AuraCap</button><button id="cp">Copy text</button><button class="s" id="ed">Edit answers</button>
+<span class="desc" id="cm"></span>
+</div>
+</main>
+<script>
+const S=[
+["Section 1: Facility & Scope",[
+["Full name and job title of the person completing this form","s",1],
+["Email and phone number for technical contact","s",1],
+["Exact geographic location of the factory and recycling lines (coordinates or industrial zone)","s",0],
+["Are the recycling lines (lead and plastic) located within the same industrial site as the battery factory, or in a separate facility?","r",0,["Inside the same factory (Bazyan – Sulaymaniyah)","Separate facility owned by the same company","Recycling is carried out by an external contractor (third party)"]],
+["Which environmental certifications and quality systems does the factory currently hold?","c",0,["ISO 14001 (Environmental Management)","ISO 9001 (Quality)","ISO 45001 (Occupational Health and Safety)","ISO 50001 (Energy Management)","Local environmental approvals from the Kurdistan Regional Government / Iraqi Ministry of Environment"]]]],
+["Section 2: Process Engineering & Material Flow (Mass Balance)",[
+["What is the actual total weight of used lead-acid batteries (ULAB) entering the recycling line?","s",1,0,"Please give the figure in tonnes and state whether it is monthly or annual"],
+["Output mass balance: what is the share or weight of materials recovered annually (in tonnes) from the crushing and separation process?","p",0,0,"Example: pure lead and alloys %, polypropylene (PP) %, acid/sulfates %, losses/slag %"],
+["What is the geographic source of the collected spent batteries?","c",0,["Iraqi market (Kurdistan Region and other governorates)","Imported from neighboring countries","Warranty returns from the factory’s dealers"]],
+["How are weights documented at the factory gate (Chain of Custody)?","c",0,["Electronic weighbridge linked to an ERP system / digital database","Official purchase invoices and paper/electronic receipt notes for every shipment","Digital tracking by barcode or RFID for suppliers and collection points","No detailed digital tracking system at present"]]]],
+["Section 3: Plastic Recycling Line (Plastic Credits – Verra PWD)",[
+["What type of plastic is recovered from the battery casings?","c",0,["Polypropylene (PP)","High-density polyethylene (HDPE)","ABS or other types"]],
+["What processing stages does the plastic go through inside the factory?","c",0,["Crushing & hydro-separation","Chemical/thermal washing to remove acid and lead residues (de-acidification & washing)","Drying, extrusion & pelletizing to produce ready-to-use granules","Sold as unpelletized flakes"]],
+["What is the final destination of the recycled plastic (end-use)?","r",0,["Re-injected (injection molding) inside the factory to make new battery casings (closed loop)","Sold to local plastics factories in Iraq","Exported outside Iraq"]],
+["When did the plastic recycling and pelletizing line start commercial operation? (month / year)","s",0,0,"Needed to demonstrate additionality and the project start date"]]],
+["Section 4: Lead Smelting & Energy Efficiency (Secondary Lead Smelting & Energy)",[
+["Which smelting technology is used to recover lead?","r",0,["Rotary furnaces","Electric arc / induction furnaces","Conventional fossil-fuel-fired furnaces"]],
+["What types and quantities of fuel are consumed annually in the smelting furnaces, boilers and generators?","p",0,0,"State quantity and unit (liters, tonnes or m³): natural gas, diesel / kerosene, heavy fuel oil (HFO), coal/coke"],
+["What is the factory’s annual consumption of electricity drawn from the national grid?","s",0,0,"In kilowatt-hours (kWh) or megawatt-hours (MWh)"],
+["Are there electricity sub-meters measuring the recycling line (crushing and smelting) separately from the new battery manufacturing line?","r",0,["Yes, there are independent sub-meters with periodic readings","No, there is a single main meter for the whole factory"]]]],
+["Section 5: Renewable Energy & Environmental Control (Solar PV & Emissions Control)",[
+["Regarding the factory’s solar PV plant, please provide the following engineering details.","p",0,0,"Installed capacity (MWp or kWp), actual commissioning date, on-grid or hybrid with battery storage, and total annual generation (kWh)"],
+["Are solar production readings recorded digitally through a monitoring system (SCADA / inverter monitoring portal)?","r",0,["Yes, a digital historical record is available (hourly / daily / monthly)","Manual readings only"]],
+["Which emissions control and hazardous waste treatment systems operate at the factory?","c",0,["Lead paste desulfurization unit","Dust filters and baghouse filters with continuous emissions monitoring sensors (CEMS)","Closed-loop industrial water treatment plant (Zero Liquid Discharge / ETP)","Secure landfilling of slag in licensed landfills"]]]],
+["Section 6: Legal, Financing & Export (Compliance & Ownership)",[
+["Have any carbon credits, renewable energy certificates (I-RECs), or plastic credits ever been registered or sold for any activity at the factory?","r",0,["No, nothing has ever been registered or sold (full rights remain with the factory)","Yes, certificates have been issued or sold previously","Currently under negotiation with another party"]],
+["Do your customers in export markets (such as Germany or Saudi Arabia) request Product Carbon Footprint (PCF) reports or EU Carbon Border Adjustment Mechanism (CBAM) data?","r",0,["Yes, already requested","Expected soon","No"]],
+["Which model does factory management prefer for developing the carbon and plastic credit project?","r",0,["Full development partnership (the developer covers audit and registration costs in exchange for a share of issued credits)","Paid technical consultancy (the factory funds all registration stages and keeps 100% of the credits)","We would like to discuss both options after reviewing the preliminary feasibility study"]]]]
+];
+const f=document.getElementById('f'),Q=[];let k=0;
+const KEY='maya-en-q-v1';
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+S.forEach(([st,qs])=>{
+  const sc=el('div','card');sc.appendChild(el('h2','',st));f.appendChild(sc);
+  qs.forEach(([t,ty,rq,op,h])=>{
+    k++;const id='q'+k,c=el('div','card q');c.id=id;
+    const l=el('label','t');l.appendChild(el('span','n',k+'.'));l.appendChild(document.createTextNode(t));
+    if(rq)l.appendChild(el('span','req','*'));c.appendChild(l);
+    if(h)c.appendChild(el('div','h',h));
+    let inputs=[];
+    if(ty==='s'||ty==='p'){const i=el(ty==='s'?'input':'textarea');if(ty==='s')i.type='text';i.name=id;l.htmlFor=id;i.id=id+'i';l.htmlFor=id+'i';c.appendChild(i);inputs=[i]}
+    else op.forEach(o=>{const lb=el('label','o'),i=el('input');i.type=ty==='r'?'radio':'checkbox';i.name=id;i.value=o;lb.appendChild(i);lb.appendChild(el('span','',o));c.appendChild(lb);inputs.push(i)});
+    c.appendChild(el('div','e','This field is required'));
+    f.appendChild(c);Q.push({id,k,t,ty,rq,c,inputs});
+  });
+});
+function val(q){
+  if(q.ty==='s'||q.ty==='p')return q.inputs[0].value.trim();
+  const v=q.inputs.filter(i=>i.checked).map(i=>i.value);return q.ty==='r'?(v[0]||''):v.join('; ');
+}
+function prog(){const n=Q.filter(q=>val(q)).length;
+  document.getElementById('fill').style.width=(n/Q.length*100)+'%';
+  document.getElementById('pc').textContent='Answered '+n+' of '+Q.length+' questions';}
+function save(){try{const d={};Q.forEach(q=>d[q.id]=q.inputs.map(i=>i.type==='text'||i.tagName==='TEXTAREA'?i.value:i.checked));localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;Q.forEach(q=>(d[q.id]||[]).forEach((v,j)=>{const i=q.inputs[j];if(!i)return;if(i.type==='text'||i.tagName==='TEXTAREA')i.value=v;else i.checked=v}))}catch(e){}}
+f.addEventListener('input',()=>{prog();save()});
+load();prog();
+const txt=document.getElementById('txt'),out=document.getElementById('out'),msg=document.getElementById('msg');
+document.getElementById('go').onclick=()=>{
+  let first=null;
+  Q.forEach(q=>{const bad=q.rq&&!val(q);q.c.classList.toggle('bad',bad);if(bad&&!first)first=q.c});
+  if(first){msg.textContent='Please complete the required fields.';first.scrollIntoView({behavior:'smooth',block:'center'});return}
+  msg.textContent='';
+  let s='Technical & Engineering Assessment – Maya Battery Factory\n\n';
+  S.forEach(([st,qs],si)=>{s+='== '+st+' ==\n';Q.filter(q=>qs.some(x=>x[0]===q.t)).forEach(q=>{s+=q.k+'. '+q.t+'\n   → '+(val(q)||'(no answer)')+'\n'});s+='\n'});
+  txt.value=s;out.style.display='block';out.scrollIntoView({behavior:'smooth'});
+};
+document.getElementById('ed').onclick=()=>{out.style.display='none';window.scrollTo({top:0,behavior:'smooth'})};
+document.getElementById('cp').onclick=async()=>{
+  const m=document.getElementById('cm');
+  try{await navigator.clipboard.writeText(txt.value);m.textContent='Copied ✓'}
+  catch(e){txt.select();try{document.execCommand('copy');m.textContent='Copied ✓'}catch(e2){m.textContent='Select the text and copy it manually'}}
+};
+const ENDPOINT='PASTE_WEB_APP_URL_HERE';
+document.getElementById('sd').onclick=async()=>{
+  const b=document.getElementById('sd'),cm=document.getElementById('cm');
+  if(ENDPOINT.indexOf('http')!==0){cm.textContent='Direct sending is not enabled yet, please copy the text';return}
+  b.disabled=true;cm.textContent='Sending...';
+  try{
+    const a={};Q.forEach(q=>a[q.k]=val(q));
+    await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({form:'maya-en',h:Q.map(q=>q.k+'. '+q.t),answers:a,text:txt.value})});
+    cm.textContent='Your answers were sent successfully ✓';
+  }catch(e){b.disabled=false;cm.textContent='Sending failed, please copy the text and send it to us'}
+};
+</script>
+</body>
+</html>
